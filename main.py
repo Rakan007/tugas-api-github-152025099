@@ -14,6 +14,29 @@ def ambil_user(username):
     return None
 
 
+def ambil_repo(username):
+    try:
+        response = requests.get(
+            f"https://api.github.com/users/{username}/repos", timeout=10
+        )
+    except requests.RequestException:
+        return None
+
+    if response.status_code == 200:
+        return response.json()
+    return None
+
+
+def tampilkan_profil(data):
+    print("\nProfil GitHub")
+    print("Username    :", data.get("login"))
+    print("Nama        :", data.get("name"))
+    print("Public repos:", data.get("public_repos"))
+    print("Followers   :", data.get("followers"))
+    print("Following   :", data.get("following"))
+    print("Dibuat pada :", data.get("created_at"))
+
+
 def main():
     username = input("Masukkan username GitHub: ").strip()
 
@@ -26,6 +49,9 @@ def main():
         print("User tidak ditemukan.")
         return
 
+    tampilkan_profil(profil)
+
+   
 
 if __name__ == "__main__":
     main()

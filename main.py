@@ -51,7 +51,15 @@ def main():
 
     tampilkan_profil(profil)
 
-   
+    repositori = ambil_repo(username)
+    if repositori is None:
+        print("Repository tidak dapat diambil.")
+        return
+
+    print("\nRepository:")
+    for nomor, repo in enumerate(repositori[:5], start=1):
+        print(f"{nomor}. {repo.get('name')} - {repo.get('language')}")
+
 
 if __name__ == "__main__":
     main()
